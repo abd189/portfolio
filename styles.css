@@ -1,0 +1,191 @@
+:root {
+  --bg: #f4f5f8;
+  --fg: #14151a;
+  --muted: #6b6f7a;
+  --border: rgba(255,255,255,0.6);
+  --glass-bg: rgba(255,255,255,0.45);
+  --glass-strong: rgba(255,255,255,0.55);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  min-height: 100vh;
+}
+
+/* Aurora background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(at 20% 10%, rgba(255, 150, 160, 0.45), transparent 50%),
+    radial-gradient(at 80% 20%, rgba(170, 140, 255, 0.45), transparent 50%),
+    radial-gradient(at 60% 90%, rgba(120, 200, 255, 0.45), transparent 50%),
+    radial-gradient(at 10% 80%, rgba(160, 230, 180, 0.4), transparent 50%);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 180px;
+}
+
+/* Glass */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -1px 0 rgba(255,255,255,0.15),
+    0 8px 32px rgba(30,40,80,0.12),
+    0 2px 8px rgba(30,40,80,0.06);
+}
+
+.card { padding: 36px; }
+
+@media (min-width: 640px) {
+  .card { padding: 48px; }
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 88px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin-top: 16px;
+}
+
+h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  margin: 10px 0 28px;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.lead {
+  margin-top: 24px;
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.section {
+  scroll-margin-top: 80px;
+  padding: 80px 0;
+}
+
+.section p { line-height: 1.65; color: var(--fg); opacity: 0.85; }
+.section .card > p { font-size: 16px; }
+
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* Skills chips */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* Contact */
+.contact { display: flex; flex-direction: column; gap: 12px; }
+.contact a {
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 19px;
+  transition: opacity 0.2s;
+}
+.contact a:hover { opacity: 0.6; }
+.contact a.muted { color: var(--muted); }
+
+/* Liquid Glass Dock */
+.dock {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+.dock ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  padding: 10px 12px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    inset 0 -1px 0 rgba(255,255,255,0.2),
+    0 12px 48px rgba(30,40,80,0.18);
+}
+.dock a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: rgba(20,21,26,0.75);
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), background 0.25s;
+}
+.dock a svg { width: 20px; height: 20px; }
+.dock a:hover {
+  transform: translateY(-6px) scale(1.25);
+  background: rgba(255,255,255,0.5);
+  color: var(--fg);
+}
+.dock a::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.6);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.dock a:hover::after { opacity: 1; }
